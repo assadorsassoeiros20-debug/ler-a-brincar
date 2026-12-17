@@ -164,6 +164,27 @@ footer p{opacity:.8;margin:8px 0 0}
 .vbox select{font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:4px 10px;max-width:100%}
 .vbox .ghost{min-height:44px;font-size:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#sheet{visibility:hidden}#sheet.show{visibility:visible}
+body.inL footer{display:none}
+.unit{margin-bottom:34px}
+.bub{white-space:normal!important;max-width:86%;text-align:center;top:52%!important;line-height:1.2}
+@media(max-width:600px){#toast{font-size:18px;padding:8px 16px}}
+@media(max-width:600px){
+ header{gap:8px 10px;padding:10px 14px}
+ h1{font-size:24px!important;flex:1 1 100%}
+ .lang{order:5;margin-left:auto}.lang button{min-width:48px;min-height:40px;padding:4px 10px}
+ .stars,.streak{font-size:18px;padding:4px 10px}.stars svg{width:22px;height:22px}
+ .dots{display:none}
+ nav{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+ nav[hidden]{display:none!important}
+ nav button{flex:none;scroll-snap-align:start;white-space:nowrap}
+ main{padding:12px 12px 24px}
+ .stage{padding:16px;gap:16px;border-radius:24px}
+ .hint{font-size:18px}
+ .hi svg{width:72px;height:72px}
+ .seg button{min-height:44px;padding:6px 12px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -485,7 +506,7 @@ function render(){
     h=`<p class="hint">${esc(x.home)}</p>
     <div class="room" aria-label="${esc(x.modes[7])}"><div class="win">${last?esc(last[1]):"☀️"}</div>
       ${items.map(r=>`<span class="it" style="left:${r[5]}%;top:${r[6]}%" title="${esc(r[L])}">${esc(r[1])}</span>`).join("")}
-      <div class="bub">${esc(c.msg||(W0?F[0]+" "+wishText(W0):f<30?x.hungry:x.ok))}</div>
+      <div class="bub">${esc(c.msg||(W0?F[0]+" 💭 "+t().wishT+"!":f<30?x.hungry:x.ok))}</div>
       <div class="fam">👨‍👩‍👧‍👦</div></div>
     ${W0?`<div class="wish"><span class="wf">${esc(F[0])}</span><div><b>${esc(x.wishT)} · ${esc(F[st.lang=="pt"?1:2])}</b><p>${esc(wishText(W0))}</p></div><button class="ghost" id="seew">${esc(x.seeShop)}</button><button class="ghost" id="hearw" aria-label="${esc(x.listen)}">🔊</button></div>`:""}
     <div class="meter"><span>🍽️</span><div><i style="width:${f}%;background:${f<30?"var(--tile)":"var(--ok)"}"></i></div><span>${f}%</span></div>
