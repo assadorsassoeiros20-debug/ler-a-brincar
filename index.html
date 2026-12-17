@@ -83,14 +83,27 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;flex:1 1 auto}
 .lvl{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 0 -6px}
 .lvl b{background:var(--ink);color:var(--bg);border-radius:14px;padding:2px 14px;font-size:18px}
 .lvl span{display:flex;gap:4px}.lvl i{width:16px;height:16px;border-radius:50%;background:var(--soft)}.lvl i.on{background:var(--tile)}
+.chbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;background:var(--soft);border-radius:18px;padding:8px 14px;font-weight:900;font-family:Nunito,sans-serif}
+.chbar .tmr{font-size:24px;min-width:3.6em}.chbar .tmr.low{color:var(--bad)}
+.chbar .rc{flex:1;display:grid;gap:5px}.chbar .ln{display:flex;align-items:center;gap:8px;font-size:15px}.chbar .ln b{width:5.2em;white-space:nowrap}
+.chbar .ln div{flex:1;height:14px;border-radius:8px;background:var(--bg);overflow:hidden}.chbar .ln i{display:block;height:100%;background:var(--tile);border-radius:8px;transition:width .3s}
+.chbar .ln.cpu i{background:#8e5cf7}
 .dots{display:flex;gap:3px;margin-left:4px}.dots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,transparent)}.dots i.on{background:#f5c518}
 #toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);background:#f5c518;color:#3a2a00;font-weight:700;font-size:24px;padding:12px 24px;border-radius:20px;box-shadow:0 8px 0 #b88a00;z-index:9;transition:transform .4s;text-align:center;max-width:92vw}
 #toast.show{transform:translate(-50%,0)}
 .room{position:relative;width:100%;max-width:760px;aspect-ratio:16/10;border-radius:26px;overflow:hidden;background:linear-gradient(#ffb37a 0 72%,#b9733f 72%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.room.r-cozinha{background:repeating-linear-gradient(0deg,#d8f3ee 0 18px,#c4ece4 18px 19px) top/100% 72% no-repeat,repeating-conic-gradient(#f4f4f4 0 25%,#d9dee8 0 50%) 0 100%/36px 36px}
+.room.r-quarto{background:linear-gradient(#a9d8ff 0 72%,#8e7cc3 72%)}
+.room.r-jardim{background:linear-gradient(#7cc8ff,#cdeeff 60%,#5cc46a 60%,#3fa84f)}
+.room .sun{position:absolute;right:8%;top:8%;width:12%;aspect-ratio:1;border-radius:50%;background:#ffe36b;box-shadow:0 0 0 10px rgba(255,227,107,.35)}
+.room.m-happy .fam svg{animation:hop .6s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-4%)}}
+.room.m-sad{filter:saturate(.75)}
+.si small.rm{font-size:13px;opacity:.75;font-weight:700}
 .room .win{position:absolute;left:38%;top:10%;width:24%;height:34%;border:8px solid #fff;border-radius:10px;background:linear-gradient(#6cc4ff,#c8ecff);display:grid;place-items:center;font-size:clamp(28px,6vw,52px)}
 .room .win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#fff 47% 53%,transparent 53%)}
 .room .it{position:absolute;font-size:clamp(30px,7vw,60px);line-height:1;transform:translate(-50%,-100%)}
-.fam{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:min(62%,330px);line-height:0}.fam svg{width:100%;height:auto}
+.fam{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:min(54%,300px);line-height:0;z-index:1}.fam svg{width:100%;height:auto}
 .bub{position:absolute;left:50%;top:48%;transform:translateX(-50%);background:#fff;color:#1d2a44;font-weight:700;font-size:clamp(15px,3vw,20px);padding:4px 14px;border-radius:16px;white-space:nowrap}
 .meter{width:100%;max-width:760px;display:flex;align-items:center;gap:10px;font-weight:700}
 .meter div{flex:1;height:22px;border-radius:12px;background:var(--soft);overflow:hidden}.meter div i{display:block;height:100%;background:var(--ok);border-radius:12px;transition:width .5s}
@@ -148,6 +161,7 @@ main{padding:16px max(16px,4vw) 32px;max-width:1000px;margin:0 auto}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:640px}
 .opt{background:var(--soft);font-size:clamp(56px,13vw,96px);line-height:1;padding:18px 6px;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 .opt.txt{font-size:clamp(30px,7vw,48px);font-weight:700}
+.readw{background:var(--soft);border-radius:20px;padding:6px 28px;font-size:clamp(40px,10vw,64px)!important}
 .word{font-size:clamp(36px,8vw,60px);font-weight:700;letter-spacing:.02em;margin:0;min-height:1.2em}
 .slots{min-height:84px;width:100%;border-radius:22px;border:4px dashed color-mix(in srgb,var(--ink) 35%,transparent);padding:10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
 .w{background:var(--tile2);color:#fff;font-size:clamp(24px,5.5vw,36px);font-weight:700;box-shadow:0 5px 0 #1a56a3}
@@ -199,7 +213,7 @@ body.inL footer{display:none}
 </header>
 <nav id="nav"></nav><div class="lbar" id="lbar" hidden></div>
 <div id="toast" role="status"></div>
-<main><section id="pathv" class="path"></section><section class="stage" id="stage" aria-live="polite"></section></main>
+<main><section id="pathv" class="path"></section><div id="chbar" class="chbar" hidden></div><section class="stage" id="stage" aria-live="polite"></section></main>
 <div id="sheet" role="status"></div>
 <div class="tabbar" id="tabbar"></div>
 <footer><div class="vbox"><label for="pname" id="nlab">Nome</label><input id="pname" maxlength="20" autocomplete="off" style="font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:4px 10px;width:9em"><label for="grade" id="glab">Ano escolar</label><select id="grade"></select><button class="ghost" id="vtest" aria-label="Voz">🔊</button></div><p id="foot">Toca nas peças para ouvir. A voz é a do teu dispositivo.</p></footer>
@@ -233,8 +247,11 @@ const A={
 };
 const SHOP={
  food:[["pao","🍞","Pão","Bread",2,20],["maca","🍎","Maçã","Apple",1,10],["sopa","🍲","Sopa","Soup",3,30],["pizza","🍕","Piza","Pizza",4,40],["bolo","🎂","Bolo","Cake",5,50],["leite","🥛","Leite","Milk",2,20]],
- home:[["planta","🪴","Planta","Plant",5,10,71],["quadro","🖼️","Quadro","Picture",6,22,40],["relogio","🕰️","Relógio","Clock",6,76,30],["sofa","🛋️","Sofá","Sofa",10,20,84],["tv","📺","Televisão","TV",12,82,70],["livros","📚","Livros","Books",7,8,48],["balao","🎈","Balões","Balloons",4,90,40],["arvore","🎄","Árvore de Natal","Christmas tree",10,92,86],["cao","🐶","Cão","Dog",15,72,92],["gato","🐱","Gato","Cat",15,32,92],["guitarra","🎸","Guitarra","Guitar",9,8,92]],
- toy:[["squish","🍥","Squish","Squish",6,40,94],["bola","⚽","Bola de futebol","Football",8,58,95],["peluche","🧸","Peluche","Teddy bear",7,12,70],["carro","🏎️","Carro telecomandado","Remote control car",14,84,95],["skate","🛹","Skate","Skateboard",12,26,98],["bicicleta","🚲","Bicicleta","Bike",20,6,98],["ps","🎮","PlayStation","PlayStation",60,82,62]],
+ home:[["sofa","🛋️","Sofá","Sofa",10,11,93,"sala"],["tv","📺","Televisão","TV",12,90,74,"sala"],["quadro","🖼️","Quadro","Picture",6,20,38,"sala"],["relogio","🕰️","Relógio","Clock",6,82,30,"sala"],["planta","🪴","Planta","Plant",5,4,93,"sala"],["arvore","🎄","Árvore de Natal","Christmas tree",10,96,95,"sala"],["gato","🐱","Gato","Cat",15,26,97,"sala"],["piano","🎹","Piano","Piano",25,80,58,"sala"],["aquario","🐠","Aquário","Fish tank",14,8,56,"sala"],["candeeiro","💡","Candeeiro","Lamp",5,30,18,"sala"],
+  ["mesa","🍽️","Mesa de jantar","Dining table",12,12,93,"cozinha"],["cadeiras","🪑","Cadeiras","Chairs",8,25,95,"cozinha"],["cafe","☕","Máquina de café","Coffee machine",9,86,62,"cozinha"],["frigideira","🍳","Fogão","Cooker",15,76,94,"cozinha"],["bule","🫖","Bule","Teapot",4,94,62,"cozinha"],["cesto","🧺","Cesto de fruta","Fruit basket",4,8,62,"cozinha"],["micro","🔲","Micro-ondas","Microwave",10,20,40,"cozinha"],["torradeira","🍞","Torradeira","Toaster",6,92,95,"cozinha"],
+  ["cama","🛏️","Cama nova","New bed",18,12,94,"quarto"],["livros","📚","Livros","Books",7,6,56,"quarto"],["computador","🖥️","Computador","Computer",30,86,64,"quarto"],["tatami","🥋","Tatami de jiu-jitsu","Jiu-jitsu mat",14,80,97,"quarto"],["balao","🎈","Balões","Balloons",4,94,38,"quarto"],["bateria","🥁","Bateria","Drum kit",20,95,94,"quarto"],["poster","⚽","Poster de futebol","Football poster",5,20,36,"quarto"],["guitarra","🎸","Guitarra","Guitar",9,28,96,"quarto"],
+  ["cao","🐶","Cão","Dog",15,26,97,"jardim"],["escorrega","🛝","Escorrega","Slide",18,90,92,"jardim"],["churrasco","🍖","Churrasqueira","Barbecue",14,8,94,"jardim"],["halteres","🏋️","Halteres","Weights",12,76,97,"jardim"],["flores","🌻","Flores","Flowers",5,96,98,"jardim"],["cesto_basket","🏀","Cesto de basquetebol","Basketball hoop",10,6,60,"jardim"],["tenda","⛺","Tenda","Tent",12,90,62,"jardim"],["arvore_j","🌳","Árvore","Tree",8,18,70,"jardim"]],
+ toy:[["squish","🍥","Squish","Squish",6,38,97,"quarto"],["bola","⚽","Bola de futebol","Football",8,62,98,"jardim"],["peluche","🧸","Peluche","Teddy bear",7,22,80,"quarto"],["carro","🏎️","Carro telecomandado","Remote control car",14,66,98,"quarto"],["skate","🛹","Skate","Skateboard",12,40,99,"jardim"],["bicicleta","🚲","Bicicleta","Bike",20,10,80,"jardim"],["ps","🎮","PlayStation","PlayStation",60,88,90,"sala"],["lego","🧱","Peças de construir","Building bricks",9,70,97,"sala"],["puzzle","🧩","Puzzle","Jigsaw",5,36,97,"sala"]],
  arcade:[["football","⚽","Jogo de futebol · 3 min","Football match · 3 min",10],["platform","👾","Aventura do Monstrinho · 3 min","Little Monster adventure · 3 min",8]],
  trip:[["aquatico","🌊","Parque aquático","Water park",25],["cinema","🎬","Cinema","Cinema",10],["zoo","🦒","Jardim zoológico","Zoo",15],["porto","🌉","Porto","Porto",20],["novaiorque","🗽","Nova Iorque","New York",60],["algarve","🏖️","Algarve","Algarve",25],["paris","🗼","Paris","Paris",30],["londres","🎡","Londres","London",30],["egito","🐫","Egito","Egypt",40],["japao","🗻","Japão","Japan",45],["polo","🐧","Polo Norte","North Pole",50],["lua","🚀","Lua","Moon",80]]
 };
@@ -242,7 +259,7 @@ const SHOP={
 const FAM={mae:["👩","Joana","Joana"],pai:["👨","Mário","Mário"],mana:["👦","Tomás","Tomás"],avo:["👨","Mário","Mário"]};
 // the family in the house, drawn: Mário (muscular), Joana (mum), Tomás (11, jiu-jitsu), Afonso (7, football)
 const PEOPLE=[["Mário",1,"#3b2a20"],["Joana",.93,"#6b3a1e"],["Tomás",.8,"#5a3a22"],["Afonso",.68,"#4a2e1a"]];
-const famSVG=()=>{const W=74,SK="#f2c7a5";return `<svg viewBox="0 0 ${W*4} 152" aria-hidden="true">`+PEOPLE.map(([n,k,hr],i)=>{const cx=i*W+W/2,b=128,h=112*k,hy=b-h+17,ty=hy+14,th=h*.42,ly=b-h*.33;
+const famSVG=(md="ok")=>{const W=74,SK="#f2c7a5";return `<svg viewBox="0 0 ${W*4} 152" aria-hidden="true">`+PEOPLE.map(([n,k,hr],i)=>{const cx=i*W+W/2,b=128,h=112*k,hy=b-h+17,ty=hy+14,th=h*.42,ly=b-h*.33;
   const legs=(c)=>`<rect x="${cx-10}" y="${ly}" width="8" height="${h*.33}" rx="3" fill="${c}"/><rect x="${cx+2}" y="${ly}" width="8" height="${h*.33}" rx="3" fill="${c}"/>`;
   let body="";
   if(i==0)body=`${legs("#33415c")}<path d="M${cx-25} ${ty+2} Q${cx} ${ty-6} ${cx+25} ${ty+2} L${cx+14} ${ty+th} L${cx-14} ${ty+th}Z" fill="#2b2d42"/>
@@ -259,7 +276,7 @@ const famSVG=()=>{const W=74,SK="#f2c7a5";return `<svg viewBox="0 0 ${W*4} 152" 
   <circle cx="${cx}" cy="${hy}" r="15" fill="${SK}"/>
   <path d="M${cx-15} ${hy-2} Q${cx-14} ${hy-19} ${cx} ${hy-17} Q${cx+15} ${hy-19} ${cx+15} ${hy-2} Q${cx+6} ${hy-9} ${cx-15} ${hy-2}Z" fill="${hr}"/>
   <circle cx="${cx-5}" cy="${hy+1}" r="2.2" fill="#2b2d42"/><circle cx="${cx+5}" cy="${hy+1}" r="2.2" fill="#2b2d42"/>
-  <path d="M${cx-5} ${hy+7} Q${cx} ${hy+11} ${cx+5} ${hy+7}" stroke="#2b2d42" stroke-width="2" fill="none" stroke-linecap="round"/>
+  ${md=="happy"?`<path d="M${cx-6} ${hy+6} Q${cx} ${hy+15} ${cx+6} ${hy+6}Z" fill="#c2185b" stroke="#2b2d42" stroke-width="1.5"/><path d="M${cx} ${hy-30} c-3-5-10-2-6 3l6 6 6-6c4-5-3-8-6-3z" fill="#ff4d6d" class="hrt"/>`:md=="sad"?`<path d="M${cx-5} ${hy+10} Q${cx} ${hy+5} ${cx+5} ${hy+10}" stroke="#2b2d42" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${cx-9} ${hy-5} l6 2 M${cx+9} ${hy-5} l-6 2" stroke="#2b2d42" stroke-width="1.6"/>${i>=2?`<path d="M${cx-6} ${hy+4} q-2 4 0 6 q2-2 0-6z" fill="#5ab4ff"/>`:""}`:`<path d="M${cx-5} ${hy+7} Q${cx} ${hy+11} ${cx+5} ${hy+7}" stroke="#2b2d42" stroke-width="2" fill="none" stroke-linecap="round"/>`}
   <rect x="${cx-26}" y="${b+7}" width="52" height="18" rx="9" fill="#fff"/><text x="${cx}" y="${b+20}" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2d42" font-family="Andika,sans-serif">${esc(n)}</text></g>`}).join("")+`</svg>`};
 const WISH=[["mae","pizza","{n}, estou com fome! Compras-me uma piza?","{n}, I'm hungry! Can you buy me a pizza?"],
  ["avo","novaiorque","{n}, leva-me a Nova Iorque!","{n}, take me to New York!"],
@@ -277,7 +294,18 @@ const WISH=[["mae","pizza","{n}, estou com fome! Compras-me uma piza?","{n}, I'm
  ["pai","cinema","{n}, vamos ao cinema?","{n}, shall we go to the cinema?"],
  ["mana","lua","{n}, leva-me à Lua de foguetão!","{n}, take me to the Moon in a rocket!"],
  ["avo","tv","{n}, gostava de ver as novelas numa televisão nova.","{n}, I'd like a new TV for my shows."],
- ["mae","leite","{n}, acabou-se o leite!","{n}, we're out of milk!"]];
+ ["mae","leite","{n}, acabou-se o leite!","{n}, we're out of milk!"],
+ ["pai","halteres","{n}, ajuda-me a ficar ainda mais forte! Compras uns halteres?","{n}, help me get even stronger! Can you buy some weights?"],
+ ["pai","churrasco","{n}, apetecia-me um churrasco no jardim!","{n}, I fancy a barbecue in the garden!"],
+ ["mana","tatami","{n}, queria um tatami para treinar jiu-jitsu!","{n}, I want a mat to train jiu-jitsu!"],
+ ["mana","football","{n}, joga comigo um jogo de futebol!","{n}, play a football game with me!"],
+ ["mana","cesto_basket","{n}, vamos pôr um cesto de basquetebol no jardim?","{n}, shall we put a basketball hoop in the garden?"],
+ ["mae","cafe","{n}, a cozinha precisava de uma máquina de café.","{n}, the kitchen needs a coffee machine."],
+ ["mae","flores","{n}, umas flores ficavam lindas no jardim!","{n}, some flowers would look lovely in the garden!"],
+ ["mae","cama","{n}, precisas de uma cama nova e fofinha!","{n}, you need a new comfy bed!"],
+ ["pai","platform","{n}, mostra-me a aventura do Monstrinho!","{n}, show me the Little Monster adventure!"],
+ ["mana","escorrega","{n}, um escorrega no jardim era o máximo!","{n}, a slide in the garden would be awesome!"],
+ ["mae","piano","{n}, sempre quis aprender piano!","{n}, I always wanted to learn the piano!"]];
 const S={
  pt:[
   [["O gato bebe leite.","🐱🥛"],["A vaca come erva.","🐄🌿"],["O sapo salta.","🐸"],["Eu gosto de banana.","😋🍌"],["A girafa é alta.","🦒"],["O pato nada.","🦆💧"]],
@@ -293,9 +321,9 @@ const S={
 // how to say English onset sounds (a voice cannot say a bare consonant)
 const SND={b:"buh",c:"kuh",k:"kuh",d:"duh",f:"fff",fr:"fruh",h:"huh",j:"juh",m:"mmm",n:"nnn",p:"puh",r:"rrr",s:"sss",sh:"shh",t:"tuh",v:"vvv",w:"wuh",cr:"kruh",dr:"druh",st:"stuh",sn:"snuh",tr:"truh",ch:"chuh",sp:"spuh"};
 const T={
- pt:{title:"Ler a brincar",modes:["Juntar sons","Ouvir e escolher","Peça em falta","Fazer frases","Corrida","Memória","Caça-palavras","A minha casa"],
+ pt:{title:"Ler a brincar",modes:["Juntar sons","Ler e escolher","Peça em falta","Fazer frases","Corrida","Memória","Caça-palavras","A minha casa"],
   home:"Ganha euros nos jogos: cada 5 respostas certas dão um bónus de 5 €. Depois compra comida, coisas para a casa e viagens!",
-  tabs:["Comida","Casa","Brinquedos","Jogos","Passeios e viagens"],arcWin:"Vitória no futebol! +3 €",arcCoins:"Moedas do Monstrinho",wishT:"Pedido",seeShop:"Ver na loja",thanks:"Obrigado! És o maior!",wishPath:"Tens um pedido da família! Vai à Casa.",nameL:"Nome",fam:"Família",hungry:"Temos fome!",ok:"Estamos bem!",full:"Que bom, obrigado!",trips:"Viagens feitas",
+  tabs:["Comida","Casa","Brinquedos","Jogos","Passeios e viagens"],arcWin:"Vitória no futebol! +3 €",arcCoins:"Moedas do Monstrinho",wishT:"Pedido",rooms:["Sala","Cozinha","Quarto","Jardim"],beatT:"Ganhaste ao Turbo! +2 €",lostT:"O Turbo ganhou desta vez. Mais rápido para a próxima!",turboFirst:"O Turbo chegou primeiro!",funL:"Brincadeira",bored:"Estamos aborrecidos... brinca connosco!",yay:"Obrigado! Que alegria!",seeShop:"Ver na loja",thanks:"Obrigado! És o maior!",wishPath:"Tens um pedido da família! Vai à Casa.",nameL:"Nome",fam:"Família",hungry:"Temos fome!",ok:"Estamos bem!",full:"Que bom, obrigado!",trips:"Viagens feitas",
   bonus:"Bónus! +5 €",daily:"Bónus do dia! +3 €",raceB:"Prémio da corrida! +5 €",bought:"Compraste",need:"Precisas de mais euros. Vai jogar!",
   hunt:"Que animal é? Encontra o nome na grelha, de 2 em 2 letras, e toca pela ordem.",help:"Ajuda",
   voiceL:"Voz",tabs3:["Caminho","Jogos","Casa"],unit:"Unidade",unitD:["Palavras curtas e contas até 10","Palavras maiores e contas até 20","Sons difíceis e tabuada","Palavras compridas e contas grandes"],
@@ -304,13 +332,13 @@ const T={
   wonR:"Ganhaste a corrida!",lost:"O carro azul ganhou. Tenta outra vez!",again:"Outra corrida",you:"Tu",plus:"mais",minus:"menos",pickW:"Qual é a palavra?",
   mem:"Encontra os pares: cada imagem com a sua palavra.",memWin:"Encontraste todos os pares!",
   blend:"Toca em cada peça para a ouvir. Depois junta!",join:"Juntar!",next:"Seguinte",listen:"Ouvir",
-  choose:"Ouve os sons e escolhe a imagem certa.",miss:"Que peça falta nesta palavra?",
+  choose:"Lê a palavra e escolhe a imagem certa.",miss:"Que peça falta nesta palavra?",
   sent:"Toca nas palavras pela ordem certa para fazer a frase.",check:"Verificar",clear:"Recomeçar",
   yes:["Muito bem!","Boa!","Fantástico!","Isso mesmo!"],no:"Tenta outra vez!",almost:"Quase! Vê a ordem.",
   foot:"Toca nas peças para ouvir. As estrelas, os euros e os níveis ficam guardados neste browser."},
- en:{title:"Read & play",modes:["Blend sounds","Listen & pick","Missing piece","Make sentences","Race","Memory","Word hunt","My home"],
+ en:{title:"Read & play",modes:["Blend sounds","Read & pick","Missing piece","Make sentences","Race","Memory","Word hunt","My home"],
   home:"Earn euros in the games: every 5 right answers give a 5 € bonus. Then buy food, things for the house and trips!",
-  tabs:["Food","Home","Toys","Games","Days out and trips"],arcWin:"Football win! +3 €",arcCoins:"Little Monster coins",wishT:"Wish",seeShop:"See in shop",thanks:"Thank you! You're the best!",wishPath:"Your family has a wish! Go to Home.",nameL:"Name",fam:"Family",hungry:"We're hungry!",ok:"We're fine!",full:"Yummy, thank you!",trips:"Trips taken",
+  tabs:["Food","Home","Toys","Games","Days out and trips"],arcWin:"Football win! +3 €",arcCoins:"Little Monster coins",wishT:"Wish",rooms:["Living room","Kitchen","Bedroom","Garden"],beatT:"You beat Turbo! +2 €",lostT:"Turbo won this time. Be faster next time!",turboFirst:"Turbo got there first!",funL:"Fun",bored:"We're bored... play with us!",yay:"Thank you! We're so happy!",seeShop:"See in shop",thanks:"Thank you! You're the best!",wishPath:"Your family has a wish! Go to Home.",nameL:"Name",fam:"Family",hungry:"We're hungry!",ok:"We're fine!",full:"Yummy, thank you!",trips:"Trips taken",
   bonus:"Bonus! +5 €",daily:"Daily bonus! +3 €",raceB:"Race prize! +5 €",bought:"You bought",need:"You need more euros. Go and play!",
   hunt:"Which animal is it? Find its name in the grid, 2 letters at a time, and tap in order.",help:"Help",
   voiceL:"Voice",tabs3:["Path","Games","Home"],unit:"Unit",unitD:["Short words and sums to 10","Longer words and sums to 20","Tricky sounds and times tables","Long words and big sums"],
@@ -319,7 +347,7 @@ const T={
   wonR:"You won the race!",lost:"The blue car won. Try again!",again:"Race again",you:"You",plus:"plus",minus:"minus",pickW:"Which word is it?",
   mem:"Find the pairs: each picture with its word.",memWin:"You found all the pairs!",
   blend:"Tap each piece to hear it. Then blend!",join:"Blend!",next:"Next",listen:"Listen",
-  choose:"Listen to the sounds and pick the right picture.",miss:"Which piece is missing from this word?",
+  choose:"Read the word and pick the right picture.",miss:"Which piece is missing from this word?",
   sent:"Tap the words in the right order to make the sentence.",check:"Check",clear:"Start again",
   yes:["Well done!","Great!","Fantastic!","That's right!"],no:"Try again!",almost:"Nearly! Check the order.",
   foot:"Tap the pieces to hear them. Stars, euros and levels are saved in this browser."}
@@ -383,8 +411,11 @@ function wallet(){$("eur").textContent=st.eur;$("dots").innerHTML=[0,1,2,3,4].ma
 function addEur(n,m){st.eur+=n;wallet();save();toast(m);const w=$("eur").parentNode;w.classList.remove("pop");void w.offsetWidth;w.classList.add("pop")}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function daily(){if(st.day!==today()){st.day=today();addEur(3,t().daily)}}
+const funNow=()=>Math.max(0,Math.round((st.fun??70)-(Date.now()-(st.funAt||Date.now()))/36e5*6));
+const addFun=n=>{st.fun=Math.min(100,funNow()+n);st.funAt=Date.now()};
+const mood=()=>Date.now()-(st.giftAt||0)<90000?"happy":(foodNow()<30||funNow()<30)?"sad":"ok";
 const foodNow=()=>Math.max(0,Math.round(st.food-(Date.now()-st.fedAt)/36e5*5));
-function win(n){n=n||1;const m=st.mode;st.xp=st.xp||[];st.lv=st.lv||[];
+function win(n){n=n||1;const m=st.mode;chWin();st.xp=st.xp||[];st.lv=st.lv||[];
   if(LS&&!LS.fin){LS.right++;LS.combo++;LS.step++;lbar();const done=LS.step>=LS.total;
     sheet("ok",rnd(t().yes)+(LS.combo>=3?"  🔥 "+LS.combo+" "+t().combo:""),[done?"lfin":"cont",t().cont])}
   else if(m<7&&lv(m)<4){st.xp[m]=(st.xp[m]|0)+n;if(st.xp[m]>=XP){st.xp[m]=0;st.lv[m]=lv(m)+1;setTimeout(()=>{addEur(5,t().up+" "+st.lv[m]+"! +5 €");say(t().up+" "+st.lv[m])},1800)}}
@@ -424,11 +455,27 @@ function lbar(){const b=$("lbar");if(!LS){b.hidden=true;return}b.hidden=false;
 function sheet(kind,msg,btn){const e=$("sheet");e.className=kind+" show";
   e.innerHTML=`<div class="sin">${kind=="ok"?mascot():""}<b>${esc(msg)}</b>${btn?`<button class="big" id="${btn[0]}">${esc(btn[1])}</button>`:""}</div>`;
   if(!btn){clearTimeout(sheet.t);sheet.t=setTimeout(()=>{e.className=""},1400)}else{const f=$(btn[0]);f&&f.focus({preventScroll:true})}}
+let CH=null;const CHM=[0,1,2,3,6];
+function chStop(){if(CH&&CH.iv)clearInterval(CH.iv);CH=null;const e=$("chbar");if(e)e.hidden=true}
+function chStart(goal){chStop();if(!CHM.includes(st.mode))return;CH={t:120,me:0,cpu:0,goal,rate:[13,11,10,9][lv()-1],done:false,res:null};CH.iv=setInterval(chTick,250);chDraw()}
+function chTick(){if(!CH||CH.done||document.hidden)return;if($("sheet").classList.contains("show")&&!LS)return;
+  CH.t-=.25;CH.cpu+=.25/CH.rate;
+  if(CH.goal&&!CH.res&&CH.cpu>=CH.goal){CH.res="lose";toast("🐌 "+t().turboFirst)}
+  if(CH.t<=0){CH.t=0;chEnd()}chDraw()}
+function chWin(){if(!CH||CH.done)return;CH.me++;if(CH.goal&&!CH.res&&CH.me>=CH.goal)CH.res="win";chDraw()}
+function chEnd(){if(!CH)return;CH.done=true;clearInterval(CH.iv);
+  if(!CH.goal){const cp=Math.floor(CH.cpu),r=CH.me>cp?"win":"lose";stopAll();
+    if(r=="win"){chime(true);setTimeout(()=>addEur(2,t().beatT),300);say(t().beatT.replace(/\s*\+.*$/,""))}else{chime(false);say(t().lostT)}
+    sheet(r=="win"?"ok":"bad",(r=="win"?t().beatT:t().lostT)+`  (${t().you} ${CH.me} – ${cp} 🐌)`,["chagain",t().again])}
+  else if(!CH.res)CH.res="lose";chDraw()}
+function chDraw(){const e=$("chbar");if(!e)return;if(!CH){e.hidden=true;return}e.hidden=false;
+  const mx=CH.goal||Math.max(5,CH.me,Math.ceil(CH.cpu))+1,cp=Math.min(CH.goal||99,Math.floor(CH.cpu));
+  e.innerHTML=`<span class="tmr${CH.t<=20?" low":""}">⏱ ${Math.floor(Math.ceil(CH.t)/60)}:${String(Math.ceil(CH.t)%60).padStart(2,"0")}</span><div class="rc"><div class="ln"><b>${esc(t().you)} ${CH.me}</b><div><i style="width:${Math.min(100,CH.me/mx*100)}%"></i></div></div><div class="ln cpu"><b>🐌 Turbo ${cp}</b><div><i style="width:${Math.min(100,CH.cpu/mx*100)}%"></i></div></div></div>`}
 const hideSheet=()=>{$("sheet").className=""};
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function startLesson(k){const [u,i]=k.split("-").map(Number),m=ORDER[i];stopRace();stopAll();hideSheet();
-  scrollTo(0,0);LS={k,unit:u,total:m==4||m==5?1:5,step:0,right:0,wrong:0,combo:0,best:0,stars:st.stars,fin:false};st.mode=m;show();newRound();if(m==1)setTimeout(sendTiles,300)}
-function finishLesson(){LS.step=LS.total;LS.fin=true;stopRace();if(!st.doneN.includes(LS.k))st.doneN.push(LS.k);
+  scrollTo(0,0);LS={k,unit:u,total:m==4||m==5?1:5,step:0,right:0,wrong:0,combo:0,best:0,stars:st.stars,fin:false};st.mode=m;show();newRound();if(CHM.includes(m))chStart(LS.total);else chStop()}
+function finishLesson(){addFun(25);LS.ch=CH?(CH.res||(CH.me>=CH.goal?"win":"lose")):null;chStop();if(LS.ch=="win")setTimeout(()=>addEur(2,t().beatT),1800);LS.step=LS.total;LS.fin=true;stopRace();if(!st.doneN.includes(LS.k))st.doneN.push(LS.k);
   if(st.lastDay!==today()){st.streakD=st.lastDay===yesterday()?(st.streakD|0)+1:1;st.lastDay=today()}
   save();wallet();lbar();hideSheet();render();chime(true);say(t().lessonDone);setTimeout(()=>addEur(3,t().lessonDone+" +3 €"),900)}
 function show(){const v=LS?"lesson":st.view;document.body.classList.toggle("inL",!!LS);
@@ -493,8 +540,7 @@ function render(){
     <p class="msg">${c.joined?esc(rnd(x.yes)):""}</p>`}
   if(st.mode==1){
     h=`<p class="hint">${esc(x.choose)}</p>
-    <button class="big" id="hear">🔊 ${esc(x.listen)}</button>
-    <p class="word">${c.done?esc(wordOf(c.w)):""}</p>
+    <p class="word readw">${esc(wordOf(c.w))}</p>
     <div class="opts">${c.opts.map((o,i)=>`<button class="opt${c.done&&o===c.w?" good":""}" data-o="${i}" aria-label="${esc(wordOf(o))}">${esc(o[1])}</button>`).join("")}</div>
     <div class="row">${c.done?`<button class="big" id="next">${esc(x.next)} ➜</button>`:""}</div>
     <p class="msg" id="msg">${c.done?esc(rnd(x.yes)):""}</p>`}
@@ -525,18 +571,21 @@ function render(){
       <p class="msg" id="msg"></p>`;
     if(c.phase=="end")h+=`<p class="q2">${c.won?"🏆":"🚗💨"}</p><p class="msg">${esc(c.won?x.wonR:x.lost)}</p><button class="big" id="go">${esc(x.again)} 🏁</button>`}
   if(st.mode==7){const L=st.lang=="pt"?2:3,f=foodNow(),last=SHOP.trip.find(r=>r[0]==st.trips[st.trips.length-1]);
-    const items=SHOP.home.concat(SHOP.toy).filter(r=>st.own.includes(r[0])),W0=st.wish&&WISH[st.wish.i],F=W0&&FAM[W0[0]];
+    const RM=["sala","cozinha","quarto","jardim"],room=RM.includes(st.room)?st.room:"sala",md=mood(),fu=funNow();
+    const items=SHOP.home.concat(SHOP.toy).filter(r=>st.own.includes(r[0])&&r[7]==room),W0=st.wish&&WISH[st.wish.i],F=W0&&FAM[W0[0]];
     h=`<p class="hint">${esc(x.home)}</p>
-    <div class="room" aria-label="${esc(x.modes[7])}"><div class="win">${last?esc(last[1]):"☀️"}</div>
-      ${items.map(r=>`<span class="it" style="left:${r[5]}%;top:${r[6]}%" title="${esc(r[L])}">${esc(r[1])}</span>`).join("")}
-      <div class="bub">${esc(c.msg||(W0?F[0]+" 💭 "+t().wishT+"!":f<30?x.hungry:x.ok))}</div>
-      <div class="fam">${famSVG()}</div></div>
+    <div class="seg">${x.rooms.map((k,i)=>`<button data-room="${RM[i]}" aria-pressed="${room==RM[i]}">${esc(k)}</button>`).join("")}</div>
+    <div class="room r-${room} m-${md}" aria-label="${esc(x.rooms[RM.indexOf(room)])}">${room=="jardim"?'<div class="sun"></div>':`<div class="win">${room=="sala"&&last?esc(last[1]):"☀️"}</div>`}
+      ${items.map(r=>`<span class="it" style="left:${r[5]}%;top:${r[6]}%;${r[6]>=95?"z-index:2;font-size:clamp(24px,5.5vw,46px)":""}" title="${esc(r[L])}">${esc(r[1])}</span>`).join("")}
+      <div class="bub">${esc(c.msg||(md=="happy"?x.yay:f<30?x.hungry:fu<30?x.bored:W0?F[0]+" 💭 "+t().wishT+"!":x.ok))}</div>
+      <div class="fam">${famSVG(md)}</div></div>
     ${W0?`<div class="wish"><span class="wf">${esc(F[0])}</span><div><b>${esc(x.wishT)} · ${esc(F[st.lang=="pt"?1:2])}</b><p>${esc(wishText(W0))}</p></div><button class="ghost" id="seew">${esc(x.seeShop)}</button><button class="ghost" id="hearw" aria-label="${esc(x.listen)}">🔊</button></div>`:""}
     <div class="meter"><span>🍽️</span><div><i style="width:${f}%;background:${f<30?"var(--tile)":"var(--ok)"}"></i></div><span>${f}%</span></div>
+    <div class="meter"><span>🎈</span><div><i style="width:${fu}%;background:${fu<30?"var(--tile)":"var(--tile2)"}"></i></div><span>${fu}%</span></div>
     ${st.trips.length?`<div><b>${esc(x.trips)}:</b><div class="album">${SHOP.trip.filter(r=>st.trips.includes(r[0])).map(r=>`<span>${esc(r[1]+" "+r[L])}</span>`).join("")}</div></div>`:""}
     <div class="seg">${x.tabs.map((k,i)=>`<button data-tab="${i}" aria-pressed="${st.tab==i}">${esc(k)}</button>`).join("")}</div>
     <div class="shop">${SHOP[CATS[st.tab]].map(r=>{const own=st.tab>0&&(st.own.includes(r[0])||st.trips.includes(r[0]));
-      return `<button class="si${own?" own":""}${W0&&W0[1]==r[0]?" wanted":""}" data-buy="${r[0]}" ${own||st.eur<r[4]?"disabled":""}><span class="e">${esc(r[1])}</span><span class="n">${esc(r[L])}</span><span class="pr">${own?"✓":r[4]+" €"}</span></button>`}).join("")}</div>
+      return `<button class="si${own?" own":""}${W0&&W0[1]==r[0]?" wanted":""}" data-buy="${r[0]}" ${own||st.eur<r[4]?"disabled":""}><span class="e">${esc(r[1])}</span><span class="n">${esc(r[L])}</span>${r[7]?`<small class="rm">${esc(x.rooms[["sala","cozinha","quarto","jardim"].indexOf(r[7])])}</small>`:""}<span class="pr">${own?"✓":r[4]+" €"}</span></button>`}).join("")}</div>
     <p class="msg" id="msg"></p>`}
   if(st.mode==6){
     h=`<p class="hint">${esc(x.hunt)}</p>
@@ -551,27 +600,28 @@ function render(){
       return `<button class="mc${open?" up":""}${c.done.includes(i)?" done":""}${open&&!d.pic?" wd":""}" data-mc="${i}" aria-label="${open?esc(d.pic?"🖼":wordOf(d.w)):"?"}">${open?esc(d.pic?d.w[1]:wordOf(d.w)):"?"}</button>`}).join("")}</div>
     <div class="row">${all?`<button class="big" id="next">${esc(x.again)} ➜</button>`:""}</div>`}
   if(LS&&LS.fin){const acc=Math.round(LS.right/Math.max(1,LS.right+LS.wrong)*100);
-    g.innerHTML=`<div class="donec">${mascot("m")}<h2>${esc(x.lessonDone)}</h2><div class="chips"><div><small>${esc(x.xpL)}</small><span>⭐ +${st.stars-LS.stars}</span></div><div class="g"><small>${esc(x.acc)}</small><span>🎯 ${acc}%</span></div><div class="f"><small>${esc(x.days)}</small><span>🔥 ${st.streakD|0}</span></div></div><button class="big" id="fin">${esc(x.cont)} ➜</button></div>`;return}
+    g.innerHTML=`<div class="donec">${mascot("m")}<h2>${esc(x.lessonDone)}</h2><div class="chips"><div><small>${esc(x.xpL)}</small><span>⭐ +${st.stars-LS.stars}</span></div><div class="g"><small>${esc(x.acc)}</small><span>🎯 ${acc}%</span></div><div class="f"><small>${esc(x.days)}</small><span>🔥 ${st.streakD|0}</span></div>${LS.ch?`<div class="${LS.ch=="win"?"g":""}"><small>🐌 Turbo</small><span>${LS.ch=="win"?"🏆":"🐌"}</span></div>`:""}</div><p class="hint">${esc(LS.ch=="win"?x.beatT:LS.ch?x.lostT:"")}</p><button class="big" id="fin">${esc(x.cont)} ➜</button></div>`;return}
   if(st.mode<7){const xp=(st.xp||[])[st.mode]|0,V=lv();
     h=`<div class="lvl"><b>${esc(x.level)} ${V}</b><span>${V<4?Array.from({length:XP},(_,i)=>`<i class="${i<xp?"on":""}"></i>`).join(""):"🏆"}</span></div>`+h}
   g.innerHTML=h;
 }
 
-function sendTiles(){say(piecesOf(cur.w).map(pieceSay))}
+function sendTiles(){}
 
 document.addEventListener("input",e=>{if(e.target.id=="pname"){st.name=e.target.value.trim()||"Afonso";save()}});
 document.addEventListener("change",e=>{if(e.target.id=="grade"){st.grade=+e.target.value;st.lv=Array(7).fill(st.grade);st.xp=Array(7).fill(0);save();newRound();return}if(e.target.id=="vsel"){st.v=Object.assign({},st.v,{[st.lang]:e.target.value});save();stopAll();Q.push({t:t().hello});pump()}});
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.id=="vtest"){say(t().hello);return}
-  if(b.dataset.tv){scrollTo(0,0);LS=null;stopRace();hideSheet();st.view=b.dataset.tv;if(st.view=="home")st.mode=7;else if(st.view=="games"&&st.mode==7)st.mode=0;save();chrome();if(st.view!="path")newRound();return}
+  if(b.dataset.tv){scrollTo(0,0);chStop();LS=null;stopRace();hideSheet();st.view=b.dataset.tv;if(st.view=="home")st.mode=7;else if(st.view=="games"&&st.mode==7)st.mode=0;save();chrome();if(st.view!="path")newRound();if(st.view=="games")chStart(null);return}
   if(b.dataset.node){const k=b.dataset.node;if(st.doneN.includes(k)||k==curNode())startLesson(k);else{nope(b);say(t().locked);toast(t().locked)}return}
-  if(b.id=="cont"){hideSheet();if(LS&&cur&&cur.phase=="end"){newRound();return}newRound();if(st.mode==1)setTimeout(sendTiles,250);return}
+  if(b.id=="cont"){hideSheet();newRound();return}
   if(b.id=="lfin"){finishLesson();return}
-  if(b.id=="quit"||b.id=="fin"){scrollTo(0,0);LS=null;stopRace();stopAll();hideSheet();st.view="path";save();chrome();return}
+  if(b.id=="chagain"){hideSheet();newRound();chStart(null);return}
+  if(b.id=="quit"||b.id=="fin"){scrollTo(0,0);chStop();LS=null;stopRace();stopAll();hideSheet();st.view="path";save();chrome();return}
   if(b.dataset.l){if(st.lang!=b.dataset.l){stopAll();st.lang=b.dataset.l;loadClips(st.lang);save();chrome();if(!$("stage").hidden)newRound()}return}
-  if(b.dataset.m){stopRace();st.mode=+b.dataset.m;save();chrome();newRound();return}
-  if(b.id=="next"){newRound();if(st.mode==1)setTimeout(sendTiles,250);return}
+  if(b.dataset.m){stopRace();hideSheet();st.mode=+b.dataset.m;save();chrome();newRound();chStart(null);return}
+  if(b.id=="next"){newRound();return}
   const c=cur;
   if(st.mode==0){
     if(b.dataset.p){const i=+b.dataset.p;say(pieceSay(piecesOf(c.w)[i],i));return}
@@ -579,9 +629,8 @@ document.addEventListener("click",e=>{
     if(b.id=="again"){say(wordOf(c.w));return}
   }
   if(st.mode==1){
-    if(b.id=="hear"){c.done?say(wordOf(c.w)):sendTiles();return}
     if(b.dataset.o&&!c.done){const o=c.opts[+b.dataset.o];
-      if(o===c.w){c.done=true;render();say(wordOf(c.w));win()}else{nope(b);$("msg").textContent=t().no;say(wordOf(o))}}
+      if(o===c.w){c.done=true;render();say(wordOf(c.w));win()}else{nope(b);$("msg").textContent=t().no}}
   }
   if(st.mode==2){
     if(b.id=="hear"||b.dataset.p){say(wordOf(c.w));return}
@@ -600,19 +649,22 @@ document.addEventListener("click",e=>{
     return}
   if(st.mode==7){
     if(b.dataset.tab){st.tab=+b.dataset.tab;save();render();return}
+    if(b.dataset.room){st.room=b.dataset.room;c.msg="";save();render();return}
     if(b.id=="seew"&&st.wish){st.tab=CATS.indexOf(catOf(WISH[st.wish.i][1]));save();render();document.querySelector(".si.wanted")?.scrollIntoView({block:"center",behavior:"smooth"});return}
     if(b.id=="hearw"&&st.wish){say(wishText(WISH[st.wish.i]));return}
     if(b.dataset.buy){const k=CATS[st.tab],r=SHOP[k].find(r=>r[0]==b.dataset.buy),L=st.lang=="pt"?2:3;
       if(!r||st.eur<r[4]){$("msg").textContent=t().need;return}
       st.eur-=r[4];
-      if(k=="arcade"){save();wallet();stopAll();chime(true);window.Arcade&&Arcade.play(r[0],st.lang,res=>{
+      const granted=st.wish&&WISH[st.wish.i][1]==r[0];
+      if(granted){st.wish=null;st.wishAt=Date.now();st.stars+=5;$("stars").textContent=st.stars}
+      st.giftAt=Date.now();
+      if(k=="arcade"){addFun(35);c.msg=granted?t().thanks:"";save();wallet();stopAll();chime(true);window.Arcade&&Arcade.play(r[0],st.lang,res=>{
         if(res&&res.kind=="football"&&res.result=="win")addEur(3,t().arcWin);
         if(res&&res.kind=="platform"&&res.coins>=10){const e=Math.min(5,Math.floor(res.coins/10));addEur(e,t().arcCoins+" +"+e+" €")}
         render()});return}
       if(k=="food"){st.food=Math.min(100,foodNow()+r[5]);st.fedAt=Date.now();c.msg=t().full}
-      else if(k=="home"||k=="toy")st.own.push(r[0]);else st.trips.push(r[0]);
-      const granted=st.wish&&WISH[st.wish.i][1]==r[0];
-      if(granted){st.wish=null;st.wishAt=Date.now();c.msg=t().thanks;st.stars+=5;$("stars").textContent=st.stars}
+      else if(k=="home"||k=="toy"){st.own.push(r[0]);if(r[7])st.room=r[7];if(k=="toy")addFun(15)}else{st.trips.push(r[0]);addFun(20)}
+      if(granted)c.msg=t().thanks;
       save();wallet();render();chime(true);say(granted?[t().bought+" "+r[L],t().thanks]:t().bought+" "+r[L]);$("msg").textContent=t().bought+": "+r[L]+(granted?"  ⭐ +5":"");show()}
     return}
   if(st.mode==6){
@@ -651,11 +703,11 @@ function start(d){
   Object.assign(st,saved,d&&d.lang?d:{});
   if(!T[st.lang])st.lang="pt";if(!(st.mode>=0&&st.mode<8))st.mode=0;for(const k of["own","trips"])if(!Array.isArray(st[k]))st[k]=[];if(!(st.eur>=0))st.eur=0;st.rk=st.rk==1?1:0;st.grade=clampL(st.grade);if(!Array.isArray(st.lv))st.lv=Array(7).fill(st.grade);if(!Array.isArray(st.xp))st.xp=Array(7).fill(0);
   if(!["path","games","home"].includes(st.view))st.view="path";if(!Array.isArray(st.doneN))st.doneN=[];if(st.view=="home")st.mode=7;else if(st.mode==7)st.mode=0;
-  chrome();wallet();if(st.view!="path")newRound();loadClips(st.lang);
+  chrome();wallet();if(st.view!="path")newRound();if(st.view=="games")chStart(null);loadClips(st.lang);
   addEventListener("pointerdown",daily,{once:true});
-  if(st.tab>4||!(st.tab>=0))st.tab=0;checkWish();setInterval(checkWish,30000);
+  if(st.tab>4||!(st.tab>=0))st.tab=0;if(st.fun==null){st.fun=70;st.funAt=Date.now()}checkWish();setInterval(checkWish,30000);
 }
-window.claude?.hot?.snapshot?.(()=>({name:st.name,wish:st.wish,wishAt:st.wishAt,view:st.view,doneN:st.doneN,streakD:st.streakD,lastDay:st.lastDay,lang:st.lang,mode:st.mode,stars:st.stars,grade:st.grade,lv:st.lv,xp:st.xp,rk:st.rk,v:st.v,eur:st.eur,prog:st.prog,own:st.own,trips:st.trips,food:st.food,fedAt:st.fedAt,day:st.day,tab:st.tab}));
+window.claude?.hot?.snapshot?.(()=>({fun:st.fun,funAt:st.funAt,giftAt:st.giftAt,room:st.room,name:st.name,wish:st.wish,wishAt:st.wishAt,view:st.view,doneN:st.doneN,streakD:st.streakD,lastDay:st.lastDay,lang:st.lang,mode:st.mode,stars:st.stars,grade:st.grade,lv:st.lv,xp:st.xp,rk:st.rk,v:st.v,eur:st.eur,prog:st.prog,own:st.own,trips:st.trips,food:st.food,fedAt:st.fedAt,day:st.day,tab:st.tab}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
