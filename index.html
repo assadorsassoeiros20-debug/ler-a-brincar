@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffb21e">
 <title>Ler a brincar</title>
-<meta name="claude:search" content="A reading game for young children in Portuguese and English. Children blend syllables and sounds into words, pick the picture that matches what they hear, fill in a missing piece of a word, build sentences from shuffled word tiles, race a cartoon car by answering sums or reading words, play a picture-word memory game, hunt for animal names hidden in a grid of two-letter blocks, and earn euros to spend in a little shop on food, toys, house decorations, days out and trips that the family asks for. A lesson path with units from grade 1 to grade 4, a friendly bookworm mascot, daily streaks and celebration screens. Four levels that rise as the child progresses. Bright yellow screen with big tappable tiles, spoken audio and a star counter, like a phonics learning app.">
+<meta name="claude:search" content="A reading game for young children in Portuguese and English. Children blend syllables and sounds into words, pick the picture that matches what they hear, fill in a missing piece of a word, build sentences from shuffled word tiles, race a cartoon car by answering sums or reading words, play a picture-word memory game, hunt for animal names hidden in a grid of two-letter blocks, play a football match or a monster platform adventure bought with game euros, and earn euros to spend in a little shop on food, toys, house decorations, days out and trips that the family asks for. A lesson path with units from grade 1 to grade 4, a friendly bookworm mascot, daily streaks and celebration screens. Four levels that rise as the child progresses. Bright yellow screen with big tappable tiles, spoken audio and a star counter, like a phonics learning app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +90,7 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;flex:1 1 auto}
 .room .win{position:absolute;left:38%;top:10%;width:24%;height:34%;border:8px solid #fff;border-radius:10px;background:linear-gradient(#6cc4ff,#c8ecff);display:grid;place-items:center;font-size:clamp(28px,6vw,52px)}
 .room .win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#fff 47% 53%,transparent 53%)}
 .room .it{position:absolute;font-size:clamp(30px,7vw,60px);line-height:1;transform:translate(-50%,-100%)}
-.fam{position:absolute;left:50%;top:94%;transform:translate(-50%,-100%);font-size:clamp(52px,12vw,96px);line-height:1;text-align:center}
+.fam{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:min(62%,330px);line-height:0}.fam svg{width:100%;height:auto}
 .bub{position:absolute;left:50%;top:48%;transform:translateX(-50%);background:#fff;color:#1d2a44;font-weight:700;font-size:clamp(15px,3vw,20px);padding:4px 14px;border-radius:16px;white-space:nowrap}
 .meter{width:100%;max-width:760px;display:flex;align-items:center;gap:10px;font-weight:700}
 .meter div{flex:1;height:22px;border-radius:12px;background:var(--soft);overflow:hidden}.meter div i{display:block;height:100%;background:var(--ok);border-radius:12px;transition:width .5s}
@@ -168,7 +168,7 @@ footer p{opacity:.8;margin:8px 0 0}
 #sheet{visibility:hidden}#sheet.show{visibility:visible}
 body.inL footer{display:none}
 .unit{margin-bottom:34px}
-.bub{white-space:normal!important;max-width:86%;text-align:center;top:52%!important;line-height:1.2}
+.bub{white-space:normal!important;max-width:86%;text-align:center;top:6%!important;left:auto!important;right:3%;transform:none!important;line-height:1.2}
 @media(max-width:600px){#toast{font-size:18px;padding:8px 16px}}
 @media(max-width:600px){
  header{gap:8px 10px;padding:10px 14px}
@@ -203,6 +203,7 @@ body.inL footer{display:none}
 <div id="sheet" role="status"></div>
 <div class="tabbar" id="tabbar"></div>
 <footer><div class="vbox"><label for="pname" id="nlab">Nome</label><input id="pname" maxlength="20" autocomplete="off" style="font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:4px 10px;width:9em"><label for="grade" id="glab">Ano escolar</label><select id="grade"></select><button class="ghost" id="vtest" aria-label="Voz">🔊</button></div><p id="foot">Toca nas peças para ouvir. A voz é a do teu dispositivo.</p></footer>
+<script src="arcade.js"></script>
 <script>
 {
 const W={
@@ -234,10 +235,32 @@ const SHOP={
  food:[["pao","🍞","Pão","Bread",2,20],["maca","🍎","Maçã","Apple",1,10],["sopa","🍲","Sopa","Soup",3,30],["pizza","🍕","Piza","Pizza",4,40],["bolo","🎂","Bolo","Cake",5,50],["leite","🥛","Leite","Milk",2,20]],
  home:[["planta","🪴","Planta","Plant",5,10,71],["quadro","🖼️","Quadro","Picture",6,22,40],["relogio","🕰️","Relógio","Clock",6,76,30],["sofa","🛋️","Sofá","Sofa",10,20,84],["tv","📺","Televisão","TV",12,82,70],["livros","📚","Livros","Books",7,8,48],["balao","🎈","Balões","Balloons",4,90,40],["arvore","🎄","Árvore de Natal","Christmas tree",10,92,86],["cao","🐶","Cão","Dog",15,72,92],["gato","🐱","Gato","Cat",15,32,92],["guitarra","🎸","Guitarra","Guitar",9,8,92]],
  toy:[["squish","🍥","Squish","Squish",6,40,94],["bola","⚽","Bola de futebol","Football",8,58,95],["peluche","🧸","Peluche","Teddy bear",7,12,70],["carro","🏎️","Carro telecomandado","Remote control car",14,84,95],["skate","🛹","Skate","Skateboard",12,26,98],["bicicleta","🚲","Bicicleta","Bike",20,6,98],["ps","🎮","PlayStation","PlayStation",60,82,62]],
+ arcade:[["football","⚽","Jogo de futebol · 3 min","Football match · 3 min",10],["platform","👾","Aventura do Monstrinho · 3 min","Little Monster adventure · 3 min",8]],
  trip:[["aquatico","🌊","Parque aquático","Water park",25],["cinema","🎬","Cinema","Cinema",10],["zoo","🦒","Jardim zoológico","Zoo",15],["porto","🌉","Porto","Porto",20],["novaiorque","🗽","Nova Iorque","New York",60],["algarve","🏖️","Algarve","Algarve",25],["paris","🗼","Paris","Paris",30],["londres","🎡","Londres","London",30],["egito","🐫","Egito","Egypt",40],["japao","🗻","Japão","Japan",45],["polo","🐧","Polo Norte","North Pole",50],["lua","🚀","Lua","Moon",80]]
 };
 // family wishes: [who, item, pt text, en text]  ({n} = child's name)
-const FAM={mae:["👩","Mãe","Mum"],pai:["👨","Pai","Dad"],mana:["👧","Mana","Sister"],avo:["👵","Avó","Grandma"]};
+const FAM={mae:["👩","Joana","Joana"],pai:["👨","Mário","Mário"],mana:["👦","Tomás","Tomás"],avo:["👨","Mário","Mário"]};
+// the family in the house, drawn: Mário (muscular), Joana (mum), Tomás (11, jiu-jitsu), Afonso (7, football)
+const PEOPLE=[["Mário",1,"#3b2a20"],["Joana",.93,"#6b3a1e"],["Tomás",.8,"#5a3a22"],["Afonso",.68,"#4a2e1a"]];
+const famSVG=()=>{const W=74,SK="#f2c7a5";return `<svg viewBox="0 0 ${W*4} 152" aria-hidden="true">`+PEOPLE.map(([n,k,hr],i)=>{const cx=i*W+W/2,b=128,h=112*k,hy=b-h+17,ty=hy+14,th=h*.42,ly=b-h*.33;
+  const legs=(c)=>`<rect x="${cx-10}" y="${ly}" width="8" height="${h*.33}" rx="3" fill="${c}"/><rect x="${cx+2}" y="${ly}" width="8" height="${h*.33}" rx="3" fill="${c}"/>`;
+  let body="";
+  if(i==0)body=`${legs("#33415c")}<path d="M${cx-25} ${ty+2} Q${cx} ${ty-6} ${cx+25} ${ty+2} L${cx+14} ${ty+th} L${cx-14} ${ty+th}Z" fill="#2b2d42"/>
+    <circle cx="${cx-27}" cy="${ty+10}" r="8" fill="${SK}"/><circle cx="${cx+27}" cy="${ty+10}" r="8" fill="${SK}"/><rect x="${cx-33}" y="${ty+12}" width="10" height="${th*.75}" rx="5" fill="${SK}"/><rect x="${cx+23}" y="${ty+12}" width="10" height="${th*.75}" rx="5" fill="${SK}"/>
+    <path d="M${cx-10} ${ty+4} L${cx-10} ${ty+14} M${cx+10} ${ty+4} L${cx+10} ${ty+14}" stroke="${SK}" stroke-width="5" stroke-linecap="round"/>`;
+  if(i==1)body=`${legs(SK)}<path d="M${cx-12} ${ty} L${cx+12} ${ty} L${cx+20} ${ly+8} L${cx-20} ${ly+8}Z" fill="#e64aa0"/><rect x="${cx-19}" y="${ty+2}" width="6" height="${th*.7}" rx="3" fill="${SK}"/><rect x="${cx+13}" y="${ty+2}" width="6" height="${th*.7}" rx="3" fill="${SK}"/><circle cx="${cx}" cy="${ty+th*.55}" r="5" fill="#ff9fb1"/>`;
+  if(i==2)body=`${legs("#f4f4f4")}<path d="M${cx-15} ${ty} L${cx+15} ${ty} L${cx+15} ${ty+th} L${cx-15} ${ty+th}Z" fill="#f4f4f4" stroke="#cfd4dd" stroke-width="1.5"/><path d="M${cx-8} ${ty} L${cx} ${ty+14} L${cx+8} ${ty}" stroke="#cfd4dd" stroke-width="2" fill="none"/>
+    <rect x="${cx-16}" y="${ty+th*.62}" width="32" height="6" fill="#2a5bd7"/><rect x="${cx+4}" y="${ty+th*.62}" width="5" height="14" fill="#2a5bd7"/><rect x="${cx-21}" y="${ty+2}" width="7" height="${th*.75}" rx="3" fill="#f4f4f4" stroke="#cfd4dd"/><rect x="${cx+14}" y="${ty+2}" width="7" height="${th*.75}" rx="3" fill="#f4f4f4" stroke="#cfd4dd"/>`;
+  if(i==3)body=`${legs("#2b2d42")}<rect x="${cx-13}" y="${ty}" width="26" height="${th}" rx="8" fill="#e8392b"/><rect x="${cx-18}" y="${ty+1}" width="7" height="${th*.5}" rx="3" fill="#e8392b"/><rect x="${cx+11}" y="${ty+1}" width="7" height="${th*.5}" rx="3" fill="#e8392b"/>
+    <text x="${cx}" y="${ty+th*.68}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">7</text>
+    <circle cx="${cx+20}" cy="${b-6}" r="8" fill="#fff" stroke="#2b2d42" stroke-width="1.5"/><circle cx="${cx+20}" cy="${b-6}" r="3" fill="#2b2d42"/>`;
+  return `<g><ellipse cx="${cx}" cy="${b+2}" rx="24" ry="4" fill="rgba(0,0,0,.18)"/>${body}
+  ${i==1?`<path d="M${cx-18} ${hy-2} Q${cx} ${hy-28} ${cx+18} ${hy-2} L${cx+19} ${hy+24} L${cx-19} ${hy+24}Z" fill="${hr}"/>`:""}
+  <circle cx="${cx}" cy="${hy}" r="15" fill="${SK}"/>
+  <path d="M${cx-15} ${hy-2} Q${cx-14} ${hy-19} ${cx} ${hy-17} Q${cx+15} ${hy-19} ${cx+15} ${hy-2} Q${cx+6} ${hy-9} ${cx-15} ${hy-2}Z" fill="${hr}"/>
+  <circle cx="${cx-5}" cy="${hy+1}" r="2.2" fill="#2b2d42"/><circle cx="${cx+5}" cy="${hy+1}" r="2.2" fill="#2b2d42"/>
+  <path d="M${cx-5} ${hy+7} Q${cx} ${hy+11} ${cx+5} ${hy+7}" stroke="#2b2d42" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="${cx-26}" y="${b+7}" width="52" height="18" rx="9" fill="#fff"/><text x="${cx}" y="${b+20}" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2d42" font-family="Andika,sans-serif">${esc(n)}</text></g>`}).join("")+`</svg>`};
 const WISH=[["mae","pizza","{n}, estou com fome! Compras-me uma piza?","{n}, I'm hungry! Can you buy me a pizza?"],
  ["avo","novaiorque","{n}, leva-me a Nova Iorque!","{n}, take me to New York!"],
  ["mana","squish","{n}, queria tanto um squish!","{n}, I really want a squish!"],
@@ -272,7 +295,7 @@ const SND={b:"buh",c:"kuh",k:"kuh",d:"duh",f:"fff",fr:"fruh",h:"huh",j:"juh",m:"
 const T={
  pt:{title:"Ler a brincar",modes:["Juntar sons","Ouvir e escolher","Peça em falta","Fazer frases","Corrida","Memória","Caça-palavras","A minha casa"],
   home:"Ganha euros nos jogos: cada 5 respostas certas dão um bónus de 5 €. Depois compra comida, coisas para a casa e viagens!",
-  tabs:["Comida","Casa","Brinquedos","Passeios e viagens"],wishT:"Pedido",seeShop:"Ver na loja",thanks:"Obrigado! És o maior!",wishPath:"Tens um pedido da família! Vai à Casa.",nameL:"Nome",fam:"Família",hungry:"Temos fome!",ok:"Estamos bem!",full:"Que bom, obrigado!",trips:"Viagens feitas",
+  tabs:["Comida","Casa","Brinquedos","Jogos","Passeios e viagens"],arcWin:"Vitória no futebol! +3 €",arcCoins:"Moedas do Monstrinho",wishT:"Pedido",seeShop:"Ver na loja",thanks:"Obrigado! És o maior!",wishPath:"Tens um pedido da família! Vai à Casa.",nameL:"Nome",fam:"Família",hungry:"Temos fome!",ok:"Estamos bem!",full:"Que bom, obrigado!",trips:"Viagens feitas",
   bonus:"Bónus! +5 €",daily:"Bónus do dia! +3 €",raceB:"Prémio da corrida! +5 €",bought:"Compraste",need:"Precisas de mais euros. Vai jogar!",
   hunt:"Que animal é? Encontra o nome na grelha, de 2 em 2 letras, e toca pela ordem.",help:"Ajuda",
   voiceL:"Voz",tabs3:["Caminho","Jogos","Casa"],unit:"Unidade",unitD:["Palavras curtas e contas até 10","Palavras maiores e contas até 20","Sons difíceis e tabuada","Palavras compridas e contas grandes"],
@@ -287,7 +310,7 @@ const T={
   foot:"Toca nas peças para ouvir. As estrelas, os euros e os níveis ficam guardados neste browser."},
  en:{title:"Read & play",modes:["Blend sounds","Listen & pick","Missing piece","Make sentences","Race","Memory","Word hunt","My home"],
   home:"Earn euros in the games: every 5 right answers give a 5 € bonus. Then buy food, things for the house and trips!",
-  tabs:["Food","Home","Toys","Days out and trips"],wishT:"Wish",seeShop:"See in shop",thanks:"Thank you! You're the best!",wishPath:"Your family has a wish! Go to Home.",nameL:"Name",fam:"Family",hungry:"We're hungry!",ok:"We're fine!",full:"Yummy, thank you!",trips:"Trips taken",
+  tabs:["Food","Home","Toys","Games","Days out and trips"],arcWin:"Football win! +3 €",arcCoins:"Little Monster coins",wishT:"Wish",seeShop:"See in shop",thanks:"Thank you! You're the best!",wishPath:"Your family has a wish! Go to Home.",nameL:"Name",fam:"Family",hungry:"We're hungry!",ok:"We're fine!",full:"Yummy, thank you!",trips:"Trips taken",
   bonus:"Bonus! +5 €",daily:"Daily bonus! +3 €",raceB:"Race prize! +5 €",bought:"You bought",need:"You need more euros. Go and play!",
   hunt:"Which animal is it? Find its name in the grid, 2 letters at a time, and tap in order.",help:"Help",
   voiceL:"Voice",tabs3:["Path","Games","Home"],unit:"Unit",unitD:["Short words and sums to 10","Longer words and sums to 20","Tricky sounds and times tables","Long words and big sums"],
@@ -383,7 +406,7 @@ const mascot=(cls)=>`<svg class="${cls||""}" viewBox="0 0 120 120" aria-hidden="
 <path d="M62 68 Q72 78 82 68" stroke="#2b2d42" stroke-width="3.5" fill="#c2185b" stroke-linecap="round"/><circle cx="50" cy="64" r="4" fill="#ff4d6d" opacity=".5"/><circle cx="94" cy="64" r="4" fill="#ff4d6d" opacity=".5"/></svg>`;
 const ORDER=[0,1,2,6,3,5,4],ICON=["🧩","👂","❓","✍️","🏎️","🃏","🔎"],UCOL=["#ff7a3d","#2a7de1","#e64aa0","#14a3a3"];
 const keyN=(u,i)=>u+"-"+i;
-const CATS=["food","home","toy","trip"],catOf=id=>CATS.find(k=>SHOP[k].some(r=>r[0]==id));
+const CATS=["food","home","toy","arcade","trip"],catOf=id=>CATS.find(k=>SHOP[k].some(r=>r[0]==id));
 const wishText=w=>w[st.lang=="pt"?2:3].replace("{n}",st.name||"Afonso");
 const WISH_EVERY=8*60*1000;
 function checkWish(){if(st.wish||Date.now()-(st.wishAt||0)<WISH_EVERY)return;
@@ -507,7 +530,7 @@ function render(){
     <div class="room" aria-label="${esc(x.modes[7])}"><div class="win">${last?esc(last[1]):"☀️"}</div>
       ${items.map(r=>`<span class="it" style="left:${r[5]}%;top:${r[6]}%" title="${esc(r[L])}">${esc(r[1])}</span>`).join("")}
       <div class="bub">${esc(c.msg||(W0?F[0]+" 💭 "+t().wishT+"!":f<30?x.hungry:x.ok))}</div>
-      <div class="fam">👨‍👩‍👧‍👦</div></div>
+      <div class="fam">${famSVG()}</div></div>
     ${W0?`<div class="wish"><span class="wf">${esc(F[0])}</span><div><b>${esc(x.wishT)} · ${esc(F[st.lang=="pt"?1:2])}</b><p>${esc(wishText(W0))}</p></div><button class="ghost" id="seew">${esc(x.seeShop)}</button><button class="ghost" id="hearw" aria-label="${esc(x.listen)}">🔊</button></div>`:""}
     <div class="meter"><span>🍽️</span><div><i style="width:${f}%;background:${f<30?"var(--tile)":"var(--ok)"}"></i></div><span>${f}%</span></div>
     ${st.trips.length?`<div><b>${esc(x.trips)}:</b><div class="album">${SHOP.trip.filter(r=>st.trips.includes(r[0])).map(r=>`<span>${esc(r[1]+" "+r[L])}</span>`).join("")}</div></div>`:""}
@@ -582,6 +605,10 @@ document.addEventListener("click",e=>{
     if(b.dataset.buy){const k=CATS[st.tab],r=SHOP[k].find(r=>r[0]==b.dataset.buy),L=st.lang=="pt"?2:3;
       if(!r||st.eur<r[4]){$("msg").textContent=t().need;return}
       st.eur-=r[4];
+      if(k=="arcade"){save();wallet();stopAll();chime(true);window.Arcade&&Arcade.play(r[0],st.lang,res=>{
+        if(res&&res.kind=="football"&&res.result=="win")addEur(3,t().arcWin);
+        if(res&&res.kind=="platform"&&res.coins>=10){const e=Math.min(5,Math.floor(res.coins/10));addEur(e,t().arcCoins+" +"+e+" €")}
+        render()});return}
       if(k=="food"){st.food=Math.min(100,foodNow()+r[5]);st.fedAt=Date.now();c.msg=t().full}
       else if(k=="home"||k=="toy")st.own.push(r[0]);else st.trips.push(r[0]);
       const granted=st.wish&&WISH[st.wish.i][1]==r[0];
@@ -626,7 +653,7 @@ function start(d){
   if(!["path","games","home"].includes(st.view))st.view="path";if(!Array.isArray(st.doneN))st.doneN=[];if(st.view=="home")st.mode=7;else if(st.mode==7)st.mode=0;
   chrome();wallet();if(st.view!="path")newRound();loadClips(st.lang);
   addEventListener("pointerdown",daily,{once:true});
-  if(st.tab>3||!(st.tab>=0))st.tab=0;checkWish();setInterval(checkWish,30000);
+  if(st.tab>4||!(st.tab>=0))st.tab=0;checkWish();setInterval(checkWish,30000);
 }
 window.claude?.hot?.snapshot?.(()=>({name:st.name,wish:st.wish,wishAt:st.wishAt,view:st.view,doneN:st.doneN,streakD:st.streakD,lastDay:st.lastDay,lang:st.lang,mode:st.mode,stars:st.stars,grade:st.grade,lv:st.lv,xp:st.xp,rk:st.rk,v:st.v,eur:st.eur,prog:st.prog,own:st.own,trips:st.trips,food:st.food,fedAt:st.fedAt,day:st.day,tab:st.tab}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
